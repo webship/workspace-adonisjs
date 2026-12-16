@@ -6,8 +6,11 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-16
+
 ### Added
 
 - feat: [#1](https://github.com/webship/workspace-adonisjs/issues/1) Add a builder, an ace tool, the step pack and AI items for AdonisJS ([#2](https://github.com/webship/workspace-adonisjs/pull/2))
 
-[Unreleased]: https://github.com/webship/workspace-adonisjs/commits/1.0.x
+[Unreleased]: https://github.com/webship/workspace-adonisjs/compare/v1.0.0...1.0.x
+[1.0.0]: https://github.com/webship/workspace-adonisjs/releases/tag/v1.0.0
