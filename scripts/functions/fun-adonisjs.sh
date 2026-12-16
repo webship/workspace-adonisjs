@@ -508,9 +508,19 @@ if additions:
 # fault of the app, so the JavaScript error check ignores it.
 if 'favicon' not in src:
     js = re.search(r"^([ \t]*)javascript:[ \t]*\{(.*)\},?[ \t]*$", src, re.M)
+    world = re.search(r"^([ \t]*)worldParameters:[ \t]*\{[ \t]*$", src, re.M)
     if js and 'ignore:' not in js.group(2):
         line = js.group(0).replace('javascript: {', "javascript: { ignore: 'favicon\\\\.ico',", 1)
         src = src[:js.start()] + line + src[js.end():]
+        print('  cucumber.js: the browser line every page logs (favicon.ico) is ignored')
+    elif not js and world:
+        pad = world.group(1) + '  '
+        block = [
+            pad + "// JavaScript errors the page raises are reported; the 404 the browser logs for favicon.ico on every",
+            pad + "// page (the starter kits ship none) is not a fault of the app. The scenarios that open an error page carry @js-off.",
+            pad + "javascript: { mode: 'warn', levels: ['error'], ignore: 'favicon\\\\.ico', beforeScenario: false, afterScenario: true },",
+        ]
+        src = src[:world.end()] + '\n' + '\n'.join(block) + src[world.end():]
         print('  cucumber.js: the browser line every page logs (favicon.ico) is ignored')
 
 if src != before:

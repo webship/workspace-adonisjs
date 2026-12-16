@@ -116,6 +116,8 @@ test('the testing hook wires the pack, the tags, the session settings and the us
   assert.strictEqual(loaded.status, 0, `cucumber.js loads: ${loaded.stderr}`);
   assert.strictEqual(fs.readFileSync(path.join(p.dir, 'tests', 'features', 'site.feature'), 'utf8'), fs.readFileSync(path.join(PKG, 'testing', 'site.feature'), 'utf8'), 'the first feature');
   assert.match(r.stdout, /no production build yet/);
+  const loadedJs = spawnSync(process.execPath, ['-e', `const c = require(${JSON.stringify(path.join(p.dir, 'cucumber.js'))}).default; const j = c.worldParameters.javascript; if (j.mode !== 'warn' || !new RegExp(j.ignore).test('/favicon.ico')) process.exit(1);`], { encoding: 'utf8' });
+  assert.strictEqual(loadedJs.status, 0, `a scaffold without a javascript line gets one that ignores the favicon line: ${loadedJs.stderr}`);
   // A second run adds nothing.
   r = bash(`testing_configure_adonisjs ${p.dir}`, env);
   assert.strictEqual(r.status, 0, r.stderr + r.stdout);
