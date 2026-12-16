@@ -1,0 +1,111 @@
+{
+  "name": "@webship.co/workspace-adonisjs",
+  "version": "1.0.0",
+  "description": "AdonisJS for Webship Workspace: the builder (`cmd-adonisjs-project.sh`, an app made with the official installer, create-adonisjs, from an official starter kit: hypermedia, React or Vue, with a login, a sign-up and a dashboard) and the ace tool in every sites folder, the default accounts, the AdonisJS step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-adonisjs.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md",
+    "CHANGELOG.md",
+    "i18n"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.scripts.json",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
+  },
+  "workspacePlugin": {
+    "name": "adonisjs",
+    "label": "AdonisJS",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-adonisjs-project.sh",
+        "commands/cmd-tools-adonisjs-ace.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-adonisjs.sh"
+      ],
+      "args": [
+        "scripts/args/arg-adonisjs.sh",
+        "scripts/args/arg-adonisjs-ace.sh"
+      ],
+      "machine": [
+        "testing/site.feature",
+        "scripts/node/adonisjs-test-app.cts"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/adonisjs-site-builder.md",
+        "ai/agents/adonisjs-tester.md"
+      ],
+      "skills": [
+        "ai/skills/adonisjs-scenarios"
+      ],
+      "commands": [
+        "ai/commands/adonisjs-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/adonisjs-build-and-test.md",
+        "ai/prompts/adonisjs-scenarios-for-a-page.md"
+      ]
+    },
+    "features": [
+      "features/adonisjs.feature"
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.15",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
