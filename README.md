@@ -1,5 +1,9 @@
 # @webship.co/workspace-adonisjs
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-adonisjs) · [GitHub](https://github.com/webship/workspace-adonisjs) · [Issues](https://github.com/webship/workspace-adonisjs/issues) · [Changelog](https://github.com/webship/workspace-adonisjs/blob/1.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/adonisjs) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 AdonisJS for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that
 makes a real AdonisJS app in a container with the official installer (`create-adonisjs`) from an
 official starter kit — hypermedia (pages rendered on the server), React or Vue (a single-page app),
@@ -17,7 +21,7 @@ It is made from the reference platform plugin, `@webship.co/workspace-wordpress`
 way the React Router plugin runs its own: a generic container project whose web container serves the
 app.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -26,6 +30,8 @@ bash core/scripts/plugins.sh --activate adonisjs --with-needs                   
 bash core/scripts/plugins.sh --install adonisjs                                       # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure adonisjs                                     # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require adonisjs --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
