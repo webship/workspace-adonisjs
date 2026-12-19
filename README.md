@@ -101,6 +101,17 @@ this:
 | Install | `wp core install` | `node ace build`, the build's packages, `node ace migration:run`, then `node bin/server.js` |
 | Accounts | WP-CLI | `node ace db:seed` with the step pack's seeder |
 
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with its role in AdonisJS.
+
+| User | Role in AdonisJS | What they can do |
+| --- | --- | --- |
+| `administrator` | none: the starter kits have no roles | Everything the app offers |
+| `editor` | none, as the other one | Everything the app offers |
+
+The app signs in by email; the addresses, the password and how to add or remove them are under [The default accounts](#the-default-accounts).
+
 ## The commands
 
 Run them from a sites folder. `--help` is safe on both.
@@ -233,7 +244,7 @@ check that nothing is left behind.
 
 ## Languages
 
-The strings this plugin draws are in `i18n/en.json`, written from the sources by the core's extractor, and translated in `i18n/ar.json`, which the manifest's `translations` ships. On a dashboard drawn in Arabic the plugin's menus, pages and settings labels are in Arabic; an older dashboard shows the English text.
+The strings this plugin draws are in `i18n/en.json`, written from the sources by the core's extractor, and translated in `i18n/ar.json` and `i18n/fr.json`, which the manifest's `translations` ships. On a dashboard drawn in Arabic or French the plugin's menus, pages and settings labels are in that language; an older dashboard shows the English text.
 
 After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-app npm run i18n` and add its translation to each catalog: `npm test` fails on a string that is not in the catalogs.
 
