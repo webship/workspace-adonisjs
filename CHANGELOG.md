@@ -6,6 +6,12 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-19
+
+### Changed
+
+- The README: a Users and roles section; the strings in French (i18n/fr.json) (#7).
+
 ## [1.0.1] - 2026-12-18
 
 ### Changed
