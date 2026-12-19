@@ -1,0 +1,12 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos), made with the official installer (create-adonisjs)": "--install --add-users` depuis un dossier de sites (dev, test, sandboxes, demos), créée avec l'installateur officiel (create-adonisjs)",
+  "\"` npm,": "\"` npm,",
+  "\"` runs ace in it, `--npm \"": "\"` y lance ace, `--npm \"",
+  "` says what the app is; `--run \"": "` dit ce qu'est l'application ; `--run \"",
+  "` sets up webship-js with the AdonisJS step pack; `--run` runs the suite.": "` installe webship-js avec le pack d'étapes AdonisJS ; `--run` lance la suite.",
+  "`bash cmd-adonisjs-project.sh": "`bash cmd-adonisjs-project.sh",
+  "`bash cmd-tools-adonisjs-ace.sh": "`bash cmd-tools-adonisjs-ace.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "It runs in a container like every other project (DDEV project type generic, the app in site/, Node.js 24, SQLite, served by the web container) at https://": "Elle tourne dans un conteneur comme tout autre projet (type de projet DDEV generic, l'application dans site/, Node.js 24, SQLite, servie par le conteneur web) à https://",
+  "AdonisJS": "AdonisJS"
+}
